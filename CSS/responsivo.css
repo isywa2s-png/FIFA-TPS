@@ -1,0 +1,999 @@
+
+/* =========================================================
+   FIFA WORLD FOOTBALL
+   RESPONSIVO.CSS
+   Responsividade para computadores, tablets e celulares
+   Desenvolvido por Lemos
+   ========================================================= */
+
+
+/* =========================================================
+   1. AJUSTES GERAIS
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+.app-container,
+.main-content,
+.page-container,
+.page {
+    min-width: 0;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   2. NOTEBOOKS E TELAS MÉDIAS
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .main-content {
+        min-width: 0;
+    }
+
+    .hero-banner {
+        gap: 20px;
+        padding: 30px;
+    }
+
+    .hero-content {
+        min-width: 0;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(28px, 4vw, 38px);
+    }
+
+    .hero-image {
+        max-width: 38%;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .awards-preview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ranking-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-heading {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =========================================================
+   3. TABLETS E CELULARES GRANDES
+========================================================= */
+
+@media (max-width: 850px) {
+
+    :root {
+        --sidebar-width: 0px;
+        --topbar-height: 66px;
+    }
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        min-width: 0;
+    }
+
+    .app-container {
+        display: block;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+
+    /* MENU LATERAL */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+
+        width: 285px;
+        max-width: 85vw;
+        height: 100vh;
+        height: 100dvh;
+
+        z-index: 1200;
+
+        transform: translateX(-105%);
+        visibility: hidden;
+
+        transition:
+            transform 0.28s ease,
+            visibility 0.28s ease;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        box-shadow: 15px 0 45px rgba(0, 0, 0, 0.25);
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .sidebar-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+
+    /* FUNDO ESCURO DO MENU */
+
+    .sidebar-overlay {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        z-index: 1100;
+
+        background: rgba(3, 13, 29, 0.65);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease;
+    }
+
+    .sidebar-overlay.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+
+    /* CONTEÚDO PRINCIPAL */
+
+    .main-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        margin-left: 0;
+
+        padding: 0;
+        padding-top: var(--topbar-height);
+    }
+
+
+    /* BARRA SUPERIOR */
+
+    .topbar {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+        right: 0;
+
+        width: 100%;
+        height: var(--topbar-height);
+        min-height: var(--topbar-height);
+
+        z-index: 1000;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 12px;
+        padding: 0 20px;
+    }
+
+    .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+
+        min-width: 0;
+        flex: 1;
+    }
+
+    .topbar-right {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+
+        gap: 10px;
+        min-width: 0;
+    }
+
+
+    /* BOTÃO DO MENU MOBILE */
+
+    .mobile-menu-button {
+        display: inline-flex !important;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        width: 42px;
+        min-width: 42px;
+        height: 42px;
+
+        padding: 0;
+
+        border-radius: 10px;
+
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-menu-button i {
+        font-size: 19px;
+        pointer-events: none;
+    }
+
+
+    /* IDENTIFICAÇÃO DA PÁGINA */
+
+    .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .breadcrumb strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+
+    /* INDICADOR E LOGIN */
+
+    .system-indicator {
+        white-space: nowrap;
+    }
+
+
+    /* CONTEÚDO DAS PÁGINAS */
+
+    .page-container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        padding: 22px;
+    }
+
+    .page {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .page-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 14px;
+
+        width: 100%;
+    }
+
+    .page-heading h1 {
+        font-size: clamp(24px, 4vw, 32px);
+        line-height: 1.2;
+    }
+
+
+    /* BANNER PRINCIPAL */
+
+    .hero-banner {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+
+        width: 100%;
+        min-width: 0;
+
+        padding: 28px;
+    }
+
+    .hero-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(26px, 4vw, 35px);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .hero-image {
+        width: 32%;
+        max-width: 190px;
+        min-width: 0;
+        flex-shrink: 0;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+
+    /* INDICADORES */
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .stat-card {
+        min-width: 0;
+    }
+
+
+    /* PRÉVIAS */
+
+    .awards-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ranking-preview-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* ABAS */
+
+    .award-tabs,
+    .ranking-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        max-width: 100%;
+    }
+
+
+    /* TABELAS */
+
+    .table-responsive {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-responsive table {
+        min-width: 600px;
+        width: 100%;
+    }
+
+
+    /* FORMULÁRIOS */
+
+    .form-field {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+        width: 100%;
+        max-width: 100%;
+    }
+
+
+    /* PAINEL ADMINISTRATIVO */
+
+    .admin-panel,
+    .admin-content {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   4. CELULARES
+========================================================= */
+
+@media (max-width: 600px) {
+
+    :root {
+        --topbar-height: 62px;
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+
+    /* BARRA SUPERIOR */
+
+    .topbar {
+        height: var(--topbar-height);
+        min-height: var(--topbar-height);
+
+        padding: 0 13px;
+        gap: 8px;
+    }
+
+    .topbar-left {
+        gap: 9px;
+    }
+
+    .topbar-right {
+        gap: 7px;
+    }
+
+    .mobile-menu-button {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+    }
+
+    .breadcrumb {
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .breadcrumb strong {
+        font-size: 12px;
+    }
+
+    .system-indicator {
+        display: none;
+    }
+
+    .admin-login-button {
+        padding: 9px 11px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .admin-login-button span {
+        display: none;
+    }
+
+
+    /* CONTEÚDO */
+
+    .main-content {
+        padding-top: var(--topbar-height);
+    }
+
+    .page-container {
+        padding: 17px 13px 30px;
+    }
+
+    .page-heading {
+        margin-bottom: 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+    }
+
+    .page-heading p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+
+    /* BANNER */
+
+    .hero-banner {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 18px;
+
+        padding: 23px 19px;
+        border-radius: 15px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(25px, 7vw, 32px);
+        line-height: 1.15;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .hero-tag {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .hero-button {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 145px;
+        margin: 0 auto;
+    }
+
+    .hero-decoration {
+        pointer-events: none;
+    }
+
+
+    /* TÍTULOS DE SEÇÃO */
+
+    .section-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 12px;
+
+        margin-top: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .section-heading > button {
+        max-width: 100%;
+    }
+
+
+    /* ESTATÍSTICAS */
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        min-width: 0;
+        padding: 13px 10px;
+    }
+
+    .stat-info {
+        min-width: 0;
+    }
+
+    .stat-info span {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-info strong {
+        font-size: 23px;
+    }
+
+    .stat-info small {
+        font-size: 10px;
+    }
+
+    .stat-icon {
+        flex-shrink: 0;
+    }
+
+
+    /* CARTÕES DE PRÉVIA */
+
+    .awards-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .award-preview-card {
+        min-width: 0;
+        padding: 14px 10px;
+    }
+
+    .award-preview-card span,
+    .award-preview-card strong {
+        overflow-wrap: anywhere;
+    }
+
+    .ranking-preview-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .ranking-preview-card {
+        min-width: 0;
+        padding: 15px;
+    }
+
+
+    /* ABAS DE PREMIAÇÕES E RANKINGS */
+
+    .award-tabs,
+    .ranking-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        width: 100%;
+        gap: 8px;
+    }
+
+    .award-tab,
+    .ranking-tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        min-width: 0;
+        min-height: 43px;
+
+        padding: 9px 7px;
+
+        font-size: 11px;
+        text-align: center;
+
+        overflow-wrap: anywhere;
+    }
+
+
+    /* TABELAS */
+
+    .table-card {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .table-header {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .table-header h3 {
+        font-size: 15px;
+    }
+
+    .table-header span {
+        font-size: 11px;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-responsive table {
+        min-width: 560px;
+        font-size: 11px;
+    }
+
+    .table-responsive th,
+    .table-responsive td {
+        padding: 11px 10px;
+        white-space: nowrap;
+    }
+
+
+    /* FORMULÁRIOS */
+
+    .form-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .form-field label {
+        font-size: 12px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+        width: 100%;
+        min-width: 0;
+
+        min-height: 44px;
+        padding: 11px 12px;
+
+        font-size: 16px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+
+    /* MODAIS */
+
+    .modal {
+        padding: 12px;
+    }
+
+    .modal-card {
+        width: 100%;
+        max-width: 100%;
+
+        max-height: 90vh;
+        max-height: 90dvh;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        padding: 20px 16px;
+
+        border-radius: 15px;
+    }
+
+
+    /* PAINEL ADMINISTRATIVO */
+
+    .admin-panel,
+    .admin-content {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .admin-actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-management-panel {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* BOTÕES */
+
+    button {
+        max-width: 100%;
+    }
+
+    .form-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+
+    /* RODAPÉ */
+
+    .footer {
+        padding: 20px 13px;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================================
+   5. CELULARES PEQUENOS
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .page-container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .topbar {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .breadcrumb {
+        font-size: 11px;
+    }
+
+    .breadcrumb strong {
+        font-size: 11px;
+    }
+
+    .hero-banner {
+        padding: 19px 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 25px;
+    }
+
+    .statistics-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 11px 8px;
+        gap: 7px;
+    }
+
+    .stat-info strong {
+        font-size: 20px;
+    }
+
+    .awards-preview-grid {
+        gap: 8px;
+    }
+
+    .award-preview-card {
+        padding: 12px 8px;
+    }
+
+    .award-tab,
+    .ranking-tab {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   6. TELAS MUITO PEQUENAS
+========================================================= */
+
+@media (max-width: 340px) {
+
+    .mobile-menu-button {
+        width: 36px;
+        min-width: 36px;
+        height: 38px;
+    }
+
+    .topbar-left {
+        gap: 6px;
+    }
+
+    .topbar-right {
+        gap: 5px;
+    }
+
+    .admin-login-button {
+        padding: 8px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .awards-preview-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   7. ACESSIBILIDADE E TOQUE
+========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-menu-button,
+    .sidebar-close,
+    .menu-item {
+        touch-action: manipulation;
+    }
+
+}
+
+
+/* =========================================================
+   8. REDUÇÃO DE MOVIMENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================================
+   FIM DO RESPONSIVO.CSS
+========================================================= */
